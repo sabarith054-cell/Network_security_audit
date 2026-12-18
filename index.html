@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home Network Security Audit</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #eef3f9;
+    color: #202b3c;
+}
+
+header {
+    background: #101d35;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+header h1 {
+    margin-bottom: 10px;
+}
+
+.container {
+    max-width: 950px;
+    margin: 30px auto;
+    padding: 15px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000010;
+}
+
+h2 {
+    color: #1764a0;
+    margin-bottom: 18px;
+}
+
+.item {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+}
+
+.item input {
+    margin-right: 10px;
+    accent-color: #1677c8;
+}
+
+input[type="text"], textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 15px;
+    border: 1px solid #ccd5df;
+    border-radius: 7px;
+}
+
+textarea {
+    height: 90px;
+    resize: vertical;
+}
+
+button {
+    background: #1764a0;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    margin: 5px;
+}
+
+button:hover {
+    background: #10436e;
+}
+
+.progress {
+    background: #dce5ef;
+    height: 12px;
+    border-radius: 10px;
+    margin: 15px 0;
+    overflow: hidden;
+}
+
+#progressBar {
+    width: 0%;
+    height: 100%;
+    background: #19a477;
+    transition: .3s;
+}
+
+#result {
+    font-weight: bold;
+    color: #1764a0;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #68778a;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🛡️ Home Network Security Audit</h1>
+    <p>Inspect • Protect • Improve Your Network</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+    <h2>📋 Network Information</h2>
+    <label>Network Name (Private record only)</label>
+    <input type="text" id="network" placeholder="Enter a private label">
+    
+    <label>Audit Date</label>
+    <input type="text" id="date" placeholder="Enter audit date">
+</div>
+
+<div class="card">
+    <h2>💻 1. Device Inventory</h2>
+
+    <div class="item"><input type="checkbox"> Identified all my own devices</div>
+    <div class="item"><input type="checkbox"> Checked connected devices</div>
+    <div class="item"><input type="checkbox"> Removed unknown devices after verification</div>
+    <div class="item"><input type="checkbox"> Updated device software</div>
+</div>
+
+<div class="card">
+    <h2>🔐 2. Router Security</h2>
+
+    <div class="item"><input type="checkbox"> Changed default router admin password</div>
+    <div class="item"><input type="checkbox"> Enabled WPA2 or WPA3 security</div>
+    <div class="item"><input type="checkbox"> Disabled WPS if not needed</div>
+    <div class="item"><input type="checkbox"> Reviewed remote administration settings</div>
+    <div class="item"><input type="checkbox"> Checked firewall settings</div>
+</div>
+
+<div class="card">
+    <h2>🔄 3. Updates and Backups</h2>
+
+    <div class="item"><input type="checkbox"> Checked router firmware updates</div>
+    <div class="item"><input type="checkbox"> Updated connected devices</div>
+    <div class="item"><input type="checkbox"> Saved router configuration backup securely</div>
+    <div class="item"><input type="checkbox"> Reviewed automatic update settings</div>
+</div>
+
+<div class="card">
+    <h2>📶 4. Guest Network</h2>
+
+    <div class="item"><input type="checkbox"> Checked guest network availability</div>
+    <div class="item"><input type="checkbox"> Enabled guest network if required</div>
+    <div class="item"><input type="checkbox"> Reviewed guest access restrictions</div>
+    <div class="item"><input type="checkbox"> Used a separate guest password</div>
+</div>
+
+<div class="card">
+    <h2>📊 5. Security Progress</h2>
+    <p>Completed Checklist:</p>
+    <div class="progress">
+        <div id="progressBar"></div>
+    </div>
+    <p id="result">0% Completed</p>
+</div>
+
+<div class="card">
+    <h2>⚠️ 6. Biggest Risk Found</h2>
+    <textarea id="risk" placeholder="Write the biggest security risk you found..."></textarea>
+
+    <h2>📝 7. Remaining Actions</h2>
+    <textarea id="actions" placeholder="Write the security improvements still pending..."></textarea>
+
+    <h2>📸 8. Evidence Notes</h2>
+    <textarea id="evidence" placeholder="Mention your before and after screenshots..."></textarea>
+</div>
+
+<div class="card">
+    <h2>📄 Final Audit Report</h2>
+    <button onclick="downloadReport()">Download Report</button>
+    <button onclick="location.reload()">Reset Checklist</button>
+</div>
+
+</div>
+
+<footer>
+    <p>Home Network Security Audit | Stay Safe Online 🔒</p>
+</footer>
+
+<script>
+const checks = document.querySelectorAll('input[type="checkbox"]');
+
+function updateProgress() {
+    let completed = [...checks].filter(c => c.checked).length;
+    let total = checks.length;
+    let percentage = Math.round((completed / total) * 100);
+
+    document.getElementById("progressBar").style.width =
+        percentage + "%";
+
+    document.getElementById("result").innerText =
+        percentage + "% Completed (" + completed + "/" + total + ")";
+}
+
+checks.forEach(check => {
+    check.addEventListener("change", updateProgress);
+});
+
+function downloadReport() {
+    let completed = [...checks].filter(c => c.checked).length;
+
+    let report = `
+HOME NETWORK SECURITY AUDIT REPORT
+
+Date: ${document.getElementById("date").value}
+
+Completed Tasks: ${completed}/${checks.length}
+
+BIGGEST RISK:
+${document.getElementById("risk").value}
+
+REMAINING ACTIONS:
+${document.getElementById("actions").value}
+
+EVIDENCE NOTES:
+${document.getElementById("evidence").value}
+
+Generated by Home Network Security Audit Tool.
+`;
+
+    let file = new Blob([report], {type: "text/plain"});
+    let link = document.createElement("a");
+
+    link.href = URL.createObjectURL(file);
+    link.download = "Network_Security_Report.txt";
+    link.click();
+
+    URL.revokeObjectURL(link.href);
+}
+
+updateProgress();
+</script>
+
+</body>
+</html>
